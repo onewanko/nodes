@@ -1,0 +1,19 @@
+{
+  "runBy": "the person or club that runs this",
+  "app": "https://app.example.com",
+  "network": "https://network.example.com",
+  "docs": "https://docs.example.com",
+  "accounts": "https://accounts.example.com",
+  "sources": ["https://source-1.example.com", "https://source-2.example.com", "https://source-3.example.com"],
+  "list": { "address": "https://list.example.com", "name": "Worlds of Onewanko" },
+  "backup": "https://backup.example.com",
+  "mail": { "address": "https://mail.example.com", "name": "Onewanko mail" },
+  "worlds": [
+    { "address": "https://meadow.example.net", "name": "Lantern Meadow", "about": "Walk with a lantern at dusk, and light the stones.", "page": "lantern", "cover": "lantern.jpg", "color": "#27406a", "max": 50 },
+    { "address": "https://sea.example.net", "name": "Cloud Sea", "about": "Fly between islands above the clouds.", "page": "cloud-sea", "cover": "cloud-sea.jpg", "color": "#b0607a", "max": 50 }
+  ],
+  "game": { "address": "https://play.example.com", "visitors": "https://onewanko.example.net" },
+  "email": false,
+  "alerts": { "webhook": false, "email": "" },
+  "backups": { "hour": 3, "key": "" }
+}

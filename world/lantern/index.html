@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Meadow</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141a33; color: #f4ecd8; font: 16px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  p { position: fixed; margin: 0; left: 0; right: 0; text-align: center; pointer-events: none; text-shadow: 0 1px 8px #0a0e20; }
+  #lit { top: 1rem; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #hint { bottom: 1.4rem; padding: 0 1rem; transition: opacity .8s; }
+  #cross { position: fixed; left: 50%; bottom: 4rem; translate: -50%; font: inherit; font-weight: 600; color: #20162c; background: #ffcf87; border: 0; border-radius: 10px; padding: .6rem 1.1rem; cursor: pointer; }
+  #cross:focus-visible { outline: 3px solid #9fd4ff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+<canvas id="view"></canvas>
+<p id="lit"></p>
+<p id="hint">Walk with the arrow keys, WASD, or by pressing where you want to go.</p>
+<button id="cross" hidden></button>
+<script src="/steer.js"></script>
+<script type="module" src="/game.js"></script>
+</html>

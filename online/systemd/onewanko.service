@@ -1,0 +1,36 @@
+# The nodes without containers. Copy to /etc/systemd/system, then: systemctl enable --now onewanko onewanko-web
+[Unit]
+Description=The Onewanko network
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=onewanko
+WorkingDirectory=/srv/onewanko/code
+Environment=ONLINE=/srv/onewanko/settings/online.json SECRETS=/srv/onewanko/settings/secrets WORLDS=/srv/onewanko/settings/worlds DATA_FOLDER=/srv/onewanko/data COPIES=/srv/onewanko/copies
+ExecStart=/usr/bin/node start.mjs
+Restart=always
+RestartSec=5
+RestartSteps=5
+RestartMaxDelaySec=60
+KillMode=mixed
+TimeoutStopSec=20
+MemoryMax=3G
+TasksMax=400
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/onewanko/data /srv/onewanko/copies
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

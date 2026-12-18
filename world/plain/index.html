@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Plain test page</title>
+<style>body{margin:0;background:#274;color:#fff;font:18px system-ui;display:grid;place-content:center;height:100vh;text-align:center}</style>
+<h1 id="who">…</h1><p id="keys">0</p><button id="go">Bridge</button>
+<form id="form"><input id="text"><button>Send</button></form>
+<script src="/steer.js"></script>
+<script type="module">
+import { visit, openBridge, bridgeTo, askFor } from '/visit.js';
+const $ = (id) => document.getElementById(id); let n = 0;
+for (const k of ['keydown', 'pointerdown']) addEventListener(k, () => { $('keys').textContent = ++n; });
+$('go').onclick = () => openBridge(bridgeTo);
+$('form').onsubmit = (e) => { e.preventDefault(); $('form').dataset.sent = 'yes'; };
+Object.assign(window, { openBridge, askFor });
+visit({ enter: async (p) => { $('who').textContent = p.name; }, leave: async () => 'Bye, ' + $('who').textContent });
+</script>

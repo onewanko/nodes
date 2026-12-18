@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votes of the Onewanko council</title>
+<link rel="stylesheet" href="style.css">
+<body>
+  <header>
+    <h1>Votes of the Onewanko council</h1>
+    <p>Every change to the rules is written here first. Each vote is a signature, and your browser checks every one of them itself: this page can't make one up.</p>
+  </header>
+  <main>
+    <section aria-labelledby="h-founder">
+      <h2 id="h-founder">The founder's key</h2>
+      <p class="soft">Paste the founder's public key, which you got from the founder in person or another channel you trust (GOV-25). Without it, the first record can't be checked.</p>
+      <div class="line"><input id="founder" autocomplete="off" spellcheck="false" aria-label="The founder's public key"><span id="founder-seal"></span></div>
+    </section>
+    <section aria-labelledby="h-now"><h2 id="h-now">Where things stand</h2><p id="now" role="status">Reading…</p></section>
+    <section aria-labelledby="h-all"><h2 id="h-all">Every proposal</h2><div id="records"></div></section>
+  </main>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

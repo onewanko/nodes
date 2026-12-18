@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign a proposal of the Onewanko council</title>
+<link rel="stylesheet" href="style.css">
+<body>
+  <header>
+    <h1>Sign a proposal</h1>
+    <p>Everything here happens in this browser, on this computer. Your private key is never shown and never sent anywhere. Only your public key and your signature leave, when you send them yourself.</p>
+  </header>
+  <main>
+    <section aria-labelledby="h-key">
+      <h2 id="h-key">1. Your voting key</h2>
+      <div id="no-key">
+        <p class="soft">Open your key file, or make a new key if you have none yet.</p>
+        <div class="line"><label class="button">Open my key file<input id="key-file" type="file" accept=".json,application/json"></label><button id="make" type="button">Make a new key</button></div>
+      </div>
+      <div id="has-key" hidden>
+        <div class="me"><span id="my-seal"></span><div><strong>This is your key</strong><span id="my-letters" class="letters"></span><span class="soft">Others see this seal and these twelve letters next to your votes.</span></div></div>
+        <label for="my-key">Your public key. Anyone may see it: send it to be put on the roster.</label>
+        <div class="line"><input id="my-key" readonly spellcheck="false"><button id="copy-key" type="button">Copy</button></div>
+        <div class="line"><button id="backup" type="button">Save a copy of my key file</button><button id="forget" type="button" class="plain">Close my key</button></div>
+        <p class="soft">The key file is yours alone. Keep it offline, and keep a second copy in another safe place (GOV-21). Never send the file itself.</p>
+      </div>
+      <p id="key-said" role="status"></p>
+    </section>
+    <section aria-labelledby="h-proposal">
+      <h2 id="h-proposal">2. The proposal</h2>
+      <p class="soft">Open the record you were sent, or paste it.</p>
+      <div class="line"><label class="button">Open a record<input id="record-file" type="file" accept=".json,application/json"></label></div>
+      <textarea id="record-text" rows="4" spellcheck="false" aria-label="The record, pasted"></textarea>
+      <p id="record-said" role="status"></p>
+      <div id="record"></div>
+    </section>
+    <section aria-labelledby="h-sign" id="signing" hidden>
+      <h2 id="h-sign">3. Your vote</h2>
+      <label class="check"><input id="read" type="checkbox"> I have read the whole proposal, and I agree with exactly this text.</label>
+      <button id="sign" type="button" disabled>Sign with my key</button>
+      <div id="done" hidden>
+        <p id="done-said"></p>
+        <label for="vote">Your vote. It holds only your public key and the signature.</label>
+        <textarea id="vote" rows="5" readonly spellcheck="false"></textarea>
+        <div class="line"><button id="copy-vote" type="button">Copy</button><button id="save-vote" type="button">Save as a file</button></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="sign.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+**/node_modules
+**/.git
+data
+out
+tests
+online/online.json
+online/secrets
+online/copies
+online/worlds
+**/*.copy
+**/*.recovery.json

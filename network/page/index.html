@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Onewanko network</title>
+<meta name="description" content="Which worlds are open right now, and whether everything works.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<body>
+  <header>
+    <p class="name" id="name">Onewanko</p>
+    <h1 id="title">Looking…</h1>
+    <p id="sum"></p>
+  </header>
+  <main>
+    <section aria-labelledby="h-worlds">
+      <h2 id="h-worlds">Worlds</h2>
+      <ul id="worlds"></ul>
+    </section>
+    <section aria-labelledby="h-parts">
+      <h2 id="h-parts">Does everything work?</h2>
+      <ul id="parts"></ul>
+      <p class="soft">Each bar is one day, the newest on the right. A world keeps running when one of these parts stops. Visiting as a guest needs none of them except the app.</p>
+    </section>
+    <section aria-labelledby="h-private">
+      <h2 id="h-private">What this page doesn’t show</h2>
+      <p>Only numbers, and only of worlds that asked to be on the list. Nobody can see here who plays, where they are or who they play with.</p>
+    </section>
+  </main>
+  <footer><p id="when" class="soft"></p></footer>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

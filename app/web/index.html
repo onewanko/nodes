@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bridges</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<body data-state="" data-world="" data-home="" data-account="">
+  <header id="bar">
+    <div class="where"><strong id="name"></strong><span id="address"></span></div>
+    <button data-do="about" class="quiet" hidden>This world</button>
+    <button data-do="account" class="quiet" hidden>Account</button>
+    <button data-do="home">Home</button>
+    <button data-do="exit">Leave</button>
+  </header>
+  <main>
+    <div id="worlds"></div>
+
+    <section id="loading" class="layer" tabindex="-1">
+      <div class="arch" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1 id="going"></h1>
+      <p id="doing"></p>
+      <button data-do="cancel">Stop</button>
+    </section>
+
+    <section id="start" class="layer" tabindex="-1">
+      <h1 id="title">Where to?</h1>
+      <div id="why"></div>
+      <p id="still"></p>
+      <form id="find">
+        <label for="field">Address of a world</label>
+        <div class="row"><input id="field" data-do="address" autocomplete="off" spellcheck="false" inputmode="url" placeholder="world.example"><button data-do="go">Go</button></div>
+      </form>
+      <label class="small" id="me">Your name <input id="player" maxlength="40" autocomplete="off" spellcheck="false"></label>
+      <div class="row more"><button data-do="retry">Try again</button><button data-do="plain" class="quiet">Open as a plain link</button></div>
+      <section id="lists" aria-label="Worlds from your lists" hidden>
+        <div class="row tools"><input id="search" type="search" placeholder="Search by name" aria-label="Search worlds by name" autocomplete="off"><select id="which" aria-label="Which list"></select><button type="button" data-do="lists" class="quiet">My lists</button></div>
+        <div id="cards"></div>
+        <p id="few"></p>
+      </section>
+    </section>
+
+    <aside id="news" role="status" hidden></aside>
+    <aside id="panel" role="dialog" aria-labelledby="head" tabindex="-1" hidden>
+      <div class="row top"><h2 id="head"></h2><button data-do="close" class="quiet">Close</button></div>
+      <div id="inside"></div>
+    </aside>
+    <p id="say" data-say role="status" hidden></p>
+    <div id="question" role="dialog" aria-labelledby="ask" tabindex="-1" hidden>
+      <h2 id="ask" data-say></h2>
+      <dl id="facts"></dl>
+      <fieldset id="as" hidden>
+        <legend>Go in</legend>
+        <label><input type="radio" name="as" value="account"> With my account, so this world can remember me</label>
+        <label><input type="radio" name="as" value="guest"> As a guest</label>
+      </fieldset>
+      <p id="note"></p>
+      <div class="row"><button data-do="no" class="quiet"></button><button data-do="yes"></button></div>
+    </div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

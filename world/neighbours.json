@@ -1,0 +1,17 @@
+[
+  {
+    "to": "http://127.0.0.1:5180",
+    "name": "Onewanko",
+    "color": "#6fb2ff"
+  },
+  {
+    "to": "http://127.0.0.1:9131",
+    "name": "Hold the Lamp",
+    "color": "#ffc46b"
+  },
+  {
+    "to": "http://127.0.0.1:9132",
+    "name": "Long Swing",
+    "color": "#ff9a6b"
+  }
+]

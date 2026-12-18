@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; --page: #f9f9f9; --card: #fff; --ink: #191919; --soft: #666; --line: #e7e7e7; --accent: #1f6cc4; --good: #0a8f20; --bad: #c22f30; --none: #d4d4d4; font: 17px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --page: #0b0b0b; --card: #191919; --ink: #efefef; --soft: #9c9c9c; --line: #303030; --accent: #6fb0ff; --good: #53c556; --bad: #ff8f8f; --none: #3d3d3d; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 60rem; padding: 2.5rem 1.3rem 4rem; background: var(--page); color: var(--ink); }
+p { margin: 0; } h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.08; letter-spacing: -.02em; margin: .3rem 0 0; text-wrap: balance; } h2 { font-size: 1.25rem; margin: 0 0 .9rem; } h3 { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+.name { font-weight: 650; color: var(--accent); } header > p:last-child { margin-top: .8rem; color: var(--soft); font-size: 1.1rem; }
+section { margin-top: 3rem; } section > p { max-width: 40rem; } .soft { color: var(--soft); font-size: .92rem; } ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--accent); text-underline-offset: 3px; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+#worlds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
+#worlds li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; display: grid; grid-template-rows: auto 1fr auto; gap: .35rem; } #worlds li.closed { opacity: .65; }
+#worlds .now { margin-top: .5rem; } #worlds strong { font-size: 1.5rem; font-weight: 650; }
+#parts li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: .9rem 0; border-top: 1px solid var(--line); } #parts li:last-child { border-bottom: 1px solid var(--line); margin-bottom: .9rem; }
+.good { color: var(--good); } .bad { color: var(--bad); } .state { font-size: .95rem; white-space: nowrap; }
+.days { grid-column: 1 / -1; display: flex; gap: 2px; height: 26px; margin-top: .3rem; } .days span { flex: 1; border-radius: 2px; background: var(--none); } .days .ok { background: var(--good); } .days .part { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--card) 3px 5px); outline: 1px solid var(--bad); outline-offset: -1px; }
+footer { margin-top: 3rem; }

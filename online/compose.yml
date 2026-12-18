@@ -1,0 +1,62 @@
+# The whole network on one server. onewanko.sh in this folder starts it. Everything that has to stay is in one folder, PLACE.
+name: onewanko
+
+x-safe: &safe
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+services:
+  # Checks online.json and writes the settings of the web server. When something is wrong, nothing starts.
+  prepare:
+    <<: *safe
+    restart: "no"
+    image: onewanko-nodes:${VERSION:-now}
+    build: { context: .., dockerfile: online/Dockerfile }
+    user: "1000:1000"
+    network_mode: none
+    command: ["node", "online/caddy.mjs", "/place/web/Caddyfile"]
+    environment: &where
+      ONLINE: /place/settings/online.json
+      SECRETS: /place/settings/secrets
+      WORLDS: /place/settings/worlds
+      DATA_FOLDER: /place/data
+      COPIES: /place/copies
+    volumes:
+      - ${PLACE:-/srv/onewanko}/settings:/place/settings:ro
+      - ${PLACE:-/srv/onewanko}/web:/place/web
+
+  nodes:
+    <<: *safe
+    image: onewanko-nodes:${VERSION:-now}
+    user: "1000:1000"
+    init: true
+    # The nodes listen to 127.0.0.1 of the server itself, so only the web server beside them can reach them.
+    network_mode: host
+    environment: *where
+    volumes:
+      - ${PLACE:-/srv/onewanko}/settings:/place/settings:ro
+      - ${PLACE:-/srv/onewanko}/data:/place/data
+      - ${PLACE:-/srv/onewanko}/copies:/place/copies
+    tmpfs: ["/tmp:size=32m"]
+    mem_limit: ${MEMORY:-3g}
+    pids_limit: 400
+    stop_grace_period: 20s
+    depends_on: { prepare: { condition: service_completed_successfully } }
+
+  web:
+    <<: *safe
+    image: caddy:2.11-alpine
+    network_mode: host
+    cap_add: [NET_BIND_SERVICE]
+    volumes:
+      - ${PLACE:-/srv/onewanko}/web:/etc/caddy:ro
+      - ${PLACE:-/srv/onewanko}/docs:/srv/docs:ro
+      - ${PLACE:-/srv/onewanko}/certificates:/data
+    tmpfs: ["/config:size=8m", "/tmp:size=8m"]
+    mem_limit: 512m
+    pids_limit: 200
+    stop_grace_period: 15s
+    depends_on: { prepare: { condition: service_completed_successfully } }
