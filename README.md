@@ -84,6 +84,10 @@ One person runs the service, its backup, its three sources and its three key hol
 - Real email has to be sent. The part for that is ready (`mail/smtp.mjs`), and needs an email provider.
 - Somebody else has to look at the app and the sign-in (SEC-26).
 
+## Versions
+
+This is version 0.1.0. [CHANGELOG.md](CHANGELOG.md) says what each version brings, and how to go back to an earlier one.
+
 ## Licence
 
 The code is offered under the [Apache License 2.0](LICENSE). See also [NOTICE](NOTICE). The protocol itself is published separately under CC BY 4.0, at https://github.com/onewanko/protocol.
